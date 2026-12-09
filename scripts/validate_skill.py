@@ -13,6 +13,7 @@ REQUIRED_TEMPLATES = [
     "T05-micro-expression-closeup.md",
     "T06-ancient-period-realism.md",
     "T07-custom-director.md",
+    "T08-daily-beauty-vlog.md",
 ]
 REQUIRED_SECTIONS = [
     "1. 视频技术规格",
@@ -49,6 +50,14 @@ def fail(msg: str) -> None:
 
 
 def check_timeline(block: str, label: str) -> None:
+    if "1. 视频技术规格" not in block or "2. 首帧与参考图锁定" not in block:
+        fail(f"{label}: missing section 1 or 2")
+    sec1 = block.split("1. 视频技术规格", 1)[1].split("2. 首帧与参考图锁定", 1)[0]
+    dur_match = re.search(r"(\d+(?:\.\d+)?)\s*秒", sec1)
+    expected_duration = float(dur_match.group(1)) if dur_match else 10.0
+    if expected_duration > 12.0 + 1e-6:
+        fail(f"{label}: single clip duration {expected_duration}s exceeds MUSE 12.0s limit")
+
     if "8. 逐秒分镜" not in block or "9. 物理反馈" not in block:
         fail(f"{label}: missing section 8 or 9")
     sec8 = block.split("8. 逐秒分镜", 1)[1].split("9. 物理反馈", 1)[0]
@@ -69,8 +78,8 @@ def check_timeline(block: str, label: str) -> None:
             fail(f"{label}: invalid interval {s}-{e}")
         if idx > 0 and abs(s - intervals[idx - 1][1]) > 1e-6:
             fail(f"{label}: gap or overlap between {intervals[idx - 1][1]} and {s}")
-    if abs(intervals[-1][1] - 10.0) > 1e-6:
-        fail(f"{label}: timeline does not end at 10.0 (ends at {intervals[-1][1]})")
+    if abs(intervals[-1][1] - expected_duration) > 1e-6:
+        fail(f"{label}: timeline does not end at {expected_duration} (ends at {intervals[-1][1]})")
 
 
 def main() -> None:
@@ -126,6 +135,13 @@ def main() -> None:
                 fail(f"simulation-tests-A-to-F.md block #{idx} missing section: {sec}")
         check_timeline(blk, f"simulation-tests-A-to-F.md block #{idx}")
 
+    t08_ex = ROOT / "examples" / "output-example-t08-daily-vlog.md"
+    if not t08_ex.exists():
+        fail("Missing examples/output-example-t08-daily-vlog.md")
+    t08_blocks = re.findall(r"```text\n(.*?)```", t08_ex.read_text(encoding="utf-8"), flags=re.S)
+    if len(t08_blocks) < 3:
+        fail(f"Expected at least 3 prompt blocks in output-example-t08-daily-vlog.md, found {len(t08_blocks)}")
+
     for ex_file in (ROOT / "examples").glob("output-example-*.md"):
         ex_blocks = re.findall(r"```text\n(.*?)```", ex_file.read_text(encoding="utf-8"), flags=re.S)
         for idx, blk in enumerate(ex_blocks, 1):
@@ -147,7 +163,7 @@ def main() -> None:
             if bad in content:
                 fail(f"Forbidden personal path '{bad}' found in {fpath.relative_to(ROOT)}")
 
-    print("PASS: muse-video-director dual-host, 20 cases, 7 templates, 6 inline A-F prompts, timeline math, and zero personal paths all passed.")
+    print("PASS: muse-video-director dual-host, 20 cases, 8 templates, 6 inline A-F prompts, T08 12s/20s examples, timeline math, and zero personal paths all passed.")
 
 
 if __name__ == "__main__":

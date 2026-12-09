@@ -53,6 +53,8 @@ git clone https://github.com/hxhptt-dotcom/muse-video-director.git .agents/skill
 ## 🎬 装好怎么用（复制一句直接开拍）
 
 - **日常抓拍**：`用 muse-video-director 拍一条：西湖美女回头的真实手机抓拍视频`
+- **美女日常 Vlog（默认 12 秒随机）**：`用 muse-video-director 启动 T08，随机来一条 12 秒美女日常 Vlog`
+- **美女日常 Vlog（20 秒分段连剪）**：`用 muse-video-director 启动 T08，拍一条 20 秒咖啡馆+逛街日常 Vlog`
 - **高难度运镜**：`用 muse-video-director 做一个复杂 360 度甩转运镜的 10 秒视频`
 - **懒人模式**：`用 muse-video-director，随便发挥，给我一个真人实拍视频`
 
@@ -68,7 +70,7 @@ git clone https://github.com/hxhptt-dotcom/muse-video-director.git .agents/skill
 
 ---
 
-## 七大导演模板（T01–T07）
+## 八大导演模板（T01–T08）
 
 | 模板 | 名称 | 核心适用场景 |
 |---|---|---|
@@ -79,6 +81,7 @@ git clone https://github.com/hxhptt-dotcom/muse-video-director.git .agents/skill
 | **T05** | 微表情与情绪特写 | 眼神先动、光线触发反应、克制浅笑、不定格收尾 |
 | **T06** | 古风与氛围实拍 | 宋代/历史建筑与服饰考据、自然光影、重力花瓣 |
 | **T07** | 自定义创作 | 自由创意、跨模板融合、一句话补全或「随便」模式 |
+| **T08** | 美女日常生活 Vlog | 19–24 岁中国成年女性日常分享（10–30 秒、默认 12 秒、无口播纯环境音、支持指定/随机场景） |
 
 ---
 
@@ -95,5 +98,5 @@ python scripts/validate_skill.py
 1. **开源协议**：本项目采用 **MIT License** 开源，详见 [LICENSE](LICENSE)。
 2. **非官方声明**：本项目为独立社区开源项目，与 Meta / MUSE、OpenAI / Codex、Anthropic / Claude、Google / Antigravity 或任何其他 AI 厂商均**无官方隶属、授权或背书关系**。
 3. **资料与版权说明**：摄影规律提炼自公开社区讨论的方法论统计；本仓库**不包含**任何第三方原始视频文件，也未分发受版权保护的商业素材。案例索引仅记录公开帖子 ID 供学习研究，若涉及权益问题请提 Issue 联系删除。
-4. **合规与肖像权警告**：严禁将本 Skill 用于生成违法违规内容、未经授权的真实人物换脸/深度伪造（Deepfake）、侵犯他人肖像权或隐私权、未成年人不当内容或色情低俗内容。使用者须自行遵守所在地区法律法规及各 AI 平台的服务条款（ToS）。
+4. **合规与肖像权警告**：严禁将本 Skill 用于生成违法违规内容、未经授权的真实人物换脸/深度伪造（Deepfake）、侵犯他人肖像权或隐私权、未成年人不当内容或色情低俗内容。发布至抖音、小红书等平台时，请按平台规范主动勾选「AI 生成」内容标识。使用者须自行遵守所在地区法律法规及各 AI 平台的服务条款（ToS）。
 5. **无效果担保（AS IS）**：AI 视频生成具有随机性，高频写法不代表 100% 出片保证。本软件按「现状」提供，不附带任何明示或暗示的担保，作者不对任何使用后果承担连带责任。
