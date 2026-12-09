@@ -74,7 +74,7 @@ def check_timeline(block: str, label: str) -> None:
 
 
 def main() -> None:
-    for fname in ["SKILL.md", "README.md"]:
+    for fname in ["SKILL.md", "README.md", "README_EN.md", "LICENSE"]:
         p = ROOT / fname
         if not p.exists():
             fail(f"{fname} missing")
@@ -98,12 +98,14 @@ def main() -> None:
         if not p.exists() or p.stat().st_size == 0:
             fail(f"Missing or empty template: {t}")
 
-    for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", skill_text):
-        rel = m.group(1)
-        if rel.startswith(("http://", "https://", "#")):
-            continue
-        if not (ROOT / rel).exists():
-            fail(f"Broken relative link in SKILL.md: {rel}")
+    for doc_name in ["SKILL.md", "README.md", "README_EN.md"]:
+        doc_text = (ROOT / doc_name).read_text(encoding="utf-8")
+        for m in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", doc_text):
+            rel = m.group(1)
+            if rel.startswith(("http://", "https://", "#")):
+                continue
+            if not (ROOT / rel).exists():
+                fail(f"Broken relative link in {doc_name}: {rel}")
 
     case_index = (ROOT / "references" / "case-index.md").read_text(encoding="utf-8")
     for cid in BEST_20_IDS:
