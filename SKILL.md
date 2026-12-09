@@ -35,7 +35,7 @@ description: >-
 | **T05** | 微表情与情绪特写 | 面部近景、眼神先动、眨眼呼吸、害羞忍笑、自然浅笑 | 细微连续克制、光线触发情绪、不定格收尾 | [T05-micro-expression-closeup.md](templates/T05-micro-expression-closeup.md) |
 | **T06** | 古风与氛围实拍 | 古代园林、宋代街巷、古风人物、历史场景实拍 | 朝代建筑与服饰考据、自然光影、环境物理互动、禁仙侠/现代妆 | [T06-ancient-period-realism.md](templates/T06-ancient-period-realism.md) |
 | **T07** | 自定义创作 | 用户自由描述创意，或说「随便」「你决定」 | 导演全权自主决策人物、场景、运镜、时长、画幅、音频 | [T07-custom-director.md](templates/T07-custom-director.md) |
-| **T08** | 美女日常生活 Vlog | 19–24 岁中国成年女性日常 Vlog、无口播纯环境音、10–30 秒、指定或随机场景 | 复用 `#16`/`#17`/`#4`/`#25` 锁脸骨架，默认 12 秒单段，18–30 秒拆 2–3 段硬切 | [T08-daily-beauty-vlog.md](templates/T08-daily-beauty-vlog.md) |
+| **T08** | 美女日常生活 Vlog | 19–24 岁中国成年女性日常 Vlog、无口播纯环境音、10–30 秒、指定或随机场景 | 80% 真实干活 + 20% 瞄镜头，30fps 干净硬切禁白闪，室内禁车流喘气声 | [T08-daily-beauty-vlog.md](templates/T08-daily-beauty-vlog.md) |
 
 ### 路由原则
 - **一句话启动**：用户只给一句话时，导演直接补全全部细节，不反复追问。

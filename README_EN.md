@@ -81,7 +81,7 @@ git clone https://github.com/hxhptt-dotcom/muse-video-director.git .agents/skill
 | **T05** | Micro-Expression Closeup | Eye-first reactions, light-triggered emotion, restrained smiles, non-freeze endings |
 | **T06** | Ancient Period Realism | Song-dynasty architecture & wardrobe accuracy, natural light, gravity-accurate petals |
 | **T07** | Custom Director | Freeform ideas, cross-template fusion, one-liner auto-completion |
-| **T08** | Daily Beauty Vlog | 19–24 adult Chinese woman daily lifestyle vlog (10–30s, default 12s, ambient audio only, specified/random scenes) |
+| **T08** | Daily Beauty Vlog | 19–24 adult Chinese woman daily lifestyle (80% real activity + 20% glance, 10–30s clean hard cut, ambient audio) |
 
 ---
 

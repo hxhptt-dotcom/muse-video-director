@@ -138,9 +138,15 @@ def main() -> None:
     t08_ex = ROOT / "examples" / "output-example-t08-daily-vlog.md"
     if not t08_ex.exists():
         fail("Missing examples/output-example-t08-daily-vlog.md")
-    t08_blocks = re.findall(r"```text\n(.*?)```", t08_ex.read_text(encoding="utf-8"), flags=re.S)
+    t08_text = t08_ex.read_text(encoding="utf-8")
+    t08_blocks = re.findall(r"```text\n(.*?)```", t08_text, flags=re.S)
     if len(t08_blocks) < 3:
         fail(f"Expected at least 3 prompt blocks in output-example-t08-daily-vlog.md, found {len(t08_blocks)}")
+    for kw in ["禁止白屏闪白", "喘气声", "马路车流"]:
+        if kw not in t08_text:
+            fail(f"output-example-t08-daily-vlog.md missing v2 anti-leak constraint: {kw}")
+    if not (ROOT / "experiments" / "2026-12-09-t08-vlog-v1-postmortem.md").exists():
+        fail("Missing experiments/2026-12-09-t08-vlog-v1-postmortem.md")
 
     for ex_file in (ROOT / "examples").glob("output-example-*.md"):
         ex_blocks = re.findall(r"```text\n(.*?)```", ex_file.read_text(encoding="utf-8"), flags=re.S)
