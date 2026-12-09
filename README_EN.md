@@ -8,7 +8,7 @@ An AI video director Skill distilled from **81 verified real-human MUSE samples*
 
 ---
 
-## 🚀 10-Second Copy-Paste Install (Just Tell Your AI)
+## 🚀 Quick Install (Just Tell Your AI)
 
 No terminal commands needed for beginners — copy one sentence below and send it to your AI assistant:
 
